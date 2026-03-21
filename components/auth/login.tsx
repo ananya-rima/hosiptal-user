@@ -4,11 +4,12 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { useRouter } from "next/navigation";
-import { useSignInMutation } from "@/customHooks/query/auth.query.hooks";
+import { useSignInMutation } from "@/customHooks/mutation/auth.mutation.hooks";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import { Cookies } from "react-cookie";
+import { signIn } from "next-auth/react";
 
 const schema = yup.object().shape({
   email: yup.string().email("Invalid format").required("Required"),
@@ -34,24 +35,24 @@ export default function LoginForm() {
   };
 
   useEffect(() => {
-  if (isSuccess && data?.status === true) {
-    const cookies = new Cookies();
+    if (isSuccess && data?.status === true) {
+      const cookies = new Cookies();
 
-    cookies.set("token", data.token, {
-      path: "/",
-      sameSite: "lax",
-    });
-    console.log("Token saved:",data.token);
+      cookies.set("token", data.token, {
+        path: "/",
+        sameSite: "lax",
+      });
+      console.log("Token saved:", data.token);
 
-    cookies.set("userId", data.data.id, {
-      path: "/",
-      sameSite: "lax",
-    });
-    console.log("userId saved:",data.data.id);
+      cookies.set("userId", data.data.id, {
+        path: "/",
+        sameSite: "lax",
+      });
+      console.log("userId saved:", data.data.id);
 
-    router.push("/pages/home");
-  }
-}, [isSuccess, data, router]);
+      router.push("/dashboard");
+    }
+  }, [isSuccess, data, router]);
 
   return (
     <div className="relative min-h-screen flex flex-col md:flex-row overflow-hidden">
@@ -97,7 +98,9 @@ export default function LoginForm() {
           shadow-2xl
           transition duration-500 hover:scale-[1.02] hover:shadow-cyan-400/40"
         >
-          <h2 className="text-3xl font-bold text-white text-center mb-6">
+          <h2 className="text-3xl font-bold text-center mb-6 
+               bg-gradient-to-r from-cyan-300 to-blue-500 
+               bg-clip-text text-transparent">
             Login to Account
           </h2>
 
@@ -113,46 +116,113 @@ export default function LoginForm() {
               />
               <p className="text-red-400 text-sm">{errors.email?.message}</p>
             </div>
-
             {/* Password */}
-            <div className="relative">
-              <input
-                {...register("password")}
-                type={showPassword ? "text" : "password"}
-                placeholder="Password"
-                className="w-full p-3 rounded-xl bg-white/30 
-                text-white placeholder-white/70 
-                focus:outline-none focus:ring-2 focus:ring-cyan-400"
-              />
+            <div className="space-y-1">
+              <div className="relative flex items-center">
+                <input
+                  {...register("password")}
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Password"
+                  className="w-full p-3 pr-12 rounded-xl bg-white/30 
+      text-white placeholder-white/70 
+      focus:outline-none focus:ring-2 focus:ring-cyan-400
+      transition-all duration-300"
+                />
 
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 
-                text-white/70 hover:text-white transition"
-              >
-                {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
-              </button>
+                {/* Eye Button - input এর একদম মাঝখানে থাকবে */}
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 text-white/70 hover:text-white transition-colors p-1"
+                >
+                  {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
+                </button>
+              </div>
 
-              <p className="text-red-400 text-sm mt-1">
-                {errors.password?.message}
-              </p>
+              {/* Forgot Password and Error Message - input এর নিচে আলাদাভাবে */}
+              <div className="flex justify-between items-center px-1">
+                <p className="text-red-400 text-[10px] font-medium uppercase tracking-wider">
+                  {errors.password?.message}
+                </p>
+                <Link
+                  href="/auth/forgotpassword"
+                  className="text-xs text-cyan-300 hover:text-white transition-colors duration-200 font-medium"
+                >
+                  Forgot Password?
+                </Link>
+              </div>
             </div>
 
             {/* Button */}
             <button
               type="submit"
               disabled={isPending}
-              className="w-full py-3 rounded-xl 
-              bg-gradient-to-r from-cyan-400 to-blue-600
-              text-white font-semibold
-              transition duration-300
-              hover:scale-105 hover:shadow-lg
-              disabled:opacity-50"
+              className="w-full py-3.5 rounded-xl 
+  bg-gradient-to-r from-cyan-400 to-blue-600
+  text-white font-bold uppercase tracking-widest text-xs
+  transition-all duration-300
+  hover:scale-[1.02] hover:shadow-lg hover:shadow-cyan-500/25
+  disabled:opacity-70 disabled:cursor-not-allowed
+  flex items-center justify-center gap-2"
             >
-              {isPending ? "Logging in..." : "Login"}
+              {isPending ? (
+                <>
+                  <svg
+                    className="animate-spin h-5 w-5 text-white"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    ></circle>
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    ></path>
+                  </svg>
+                  <span>Processing...</span>
+                </>
+              ) : (
+                "Login to System"
+              )}
             </button>
           </form>
+          {/* --- Google Login Section --- */}
+          <div className="mt-8 space-y-6">
+            {/* Divider */}
+            <div className="relative flex items-center justify-center">
+              <div className="w-full h-[1px] bg-white/20"></div>
+              <span className="absolute bg-transparent backdrop-blur-md px-4 text-[10px] font-black text-white/50 uppercase tracking-[0.2em]">
+                Or Connect With
+              </span>
+            </div>
+
+            {/* Google Button */}
+            <button
+              type="button"
+              onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
+              className="w-full group flex items-center justify-center gap-3 py-3.5 rounded-xl 
+    bg-white/10 border border-white/20 text-white
+    transition-all duration-300
+    hover:bg-white hover:text-black hover:scale-[1.02] hover:shadow-xl"
+            >
+              <img
+                src="https://authjs.dev/img/providers/google.svg"
+                alt="Google"
+                className="w-5 h-5 group-hover:scale-110 transition-transform"
+              />
+              <span className="text-xs font-black uppercase tracking-widest">
+                Continue with Google
+              </span>
+            </button>
+          </div>
 
           <div className="text-center mt-6 text-white/80 text-sm">
             Don’t have an account?{" "}

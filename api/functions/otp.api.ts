@@ -25,3 +25,4 @@ export const verifyOtpApi: MutationFunction<
   );
   return res.data;
 };
+
