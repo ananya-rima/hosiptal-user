@@ -88,10 +88,10 @@ export default function BookingModal({ doctor, onClose }: BookingModalProps) {
     const payload = {
       doctorId: doctor._id,
       userId: profileData.data._id,
+
       name: fullPatientName || "Anonymous Patient", // পেশেন্টের নাম পাঠানো হচ্ছে
       date: selectedDate,
       time: selectedSlot,
-      status:"panding",
     };
 
     // ৪. অ্যাপয়েন্টমেন্ট বুকিং কল
@@ -214,3 +214,5 @@ export default function BookingModal({ doctor, onClose }: BookingModalProps) {
     </div>
   );
 }
+
+

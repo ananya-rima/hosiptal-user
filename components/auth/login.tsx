@@ -9,8 +9,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import { Cookies } from "react-cookie";
-import { signIn } from "next-auth/react";
-
 const schema = yup.object().shape({
   email: yup.string().email("Invalid format").required("Required"),
   password: yup.string().min(6, "Min 6 characters").required("Required"),
@@ -98,9 +96,11 @@ export default function LoginForm() {
           shadow-2xl
           transition duration-500 hover:scale-[1.02] hover:shadow-cyan-400/40"
         >
-          <h2 className="text-3xl font-bold text-center mb-6 
+          <h2
+            className="text-3xl font-bold text-center mb-6 
                bg-gradient-to-r from-cyan-300 to-blue-500 
-               bg-clip-text text-transparent">
+               bg-clip-text text-transparent"
+          >
             Login to Account
           </h2>
 
@@ -129,7 +129,7 @@ export default function LoginForm() {
       transition-all duration-300"
                 />
 
-                {/* Eye Button - input এর একদম মাঝখানে থাকবে */}
+              
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
@@ -139,7 +139,6 @@ export default function LoginForm() {
                 </button>
               </div>
 
-              {/* Forgot Password and Error Message - input এর নিচে আলাদাভাবে */}
               <div className="flex justify-between items-center px-1">
                 <p className="text-red-400 text-[10px] font-medium uppercase tracking-wider">
                   {errors.password?.message}
@@ -194,35 +193,6 @@ export default function LoginForm() {
               )}
             </button>
           </form>
-          {/* --- Google Login Section --- */}
-          <div className="mt-8 space-y-6">
-            {/* Divider */}
-            <div className="relative flex items-center justify-center">
-              <div className="w-full h-[1px] bg-white/20"></div>
-              <span className="absolute bg-transparent backdrop-blur-md px-4 text-[10px] font-black text-white/50 uppercase tracking-[0.2em]">
-                Or Connect With
-              </span>
-            </div>
-
-            {/* Google Button */}
-            <button
-              type="button"
-              onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
-              className="w-full group flex items-center justify-center gap-3 py-3.5 rounded-xl 
-    bg-white/10 border border-white/20 text-white
-    transition-all duration-300
-    hover:bg-white hover:text-black hover:scale-[1.02] hover:shadow-xl"
-            >
-              <img
-                src="https://authjs.dev/img/providers/google.svg"
-                alt="Google"
-                className="w-5 h-5 group-hover:scale-110 transition-transform"
-              />
-              <span className="text-xs font-black uppercase tracking-widest">
-                Continue with Google
-              </span>
-            </button>
-          </div>
 
           <div className="text-center mt-6 text-white/80 text-sm">
             Don’t have an account?{" "}

@@ -17,7 +17,7 @@ export default function Sidebar() {
     <aside className="w-64 bg-[#1a1c23] border-r border-white/5 flex flex-col h-screen sticky top-0">
       <div className="p-8">
         <h2 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-          MediCare
+          MEDPRO
         </h2>
       </div>
 

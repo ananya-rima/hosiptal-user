@@ -193,7 +193,6 @@ export const useLogoutMutation = () => {
       removeCookie("email" as any, options);
 
       queryClient.clear();
-      window.location.href = "/auth/signin";
     },
   });
 };
