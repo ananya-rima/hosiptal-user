@@ -1,4 +1,3 @@
-// components/dashboard/StatusBadge.tsx
 export const StatusBadge = ({ status }: { status: string }) => {
   const config = {
     Pending: "bg-yellow-500/10 text-yellow-500 border-yellow-500/20",
@@ -9,7 +8,9 @@ export const StatusBadge = ({ status }: { status: string }) => {
   const currentStyle = config[status as keyof typeof config] || config.Pending;
 
   return (
-    <span className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border ${currentStyle}`}>
+    <span
+      className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border ${currentStyle}`}
+    >
       {status}
     </span>
   );

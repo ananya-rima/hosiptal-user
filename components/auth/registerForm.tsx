@@ -64,7 +64,6 @@ export default function RegisterForm() {
         password: data.password,
         confirm_password: data.confirmPassword,
         address: data.address,
-        /* role: data.role  */
       },
       {
         onSuccess: (res) => {
@@ -80,19 +79,15 @@ export default function RegisterForm() {
   };
   return (
     <div className="relative min-h-screen flex flex-col md:flex-row overflow-hidden">
-      {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
-          // backgroundImage:
-          //   "url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=2070&auto=format&fit=crop')",
           backgroundImage:
             "url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=2070&auto=format&fit=crop')",
         }}
       />
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
 
-      {/* LEFT SIDE - Floating Premium Text */}
       <div className="relative z-10 w-full md:w-1/2 flex items-center justify-center px-8 py-16 text-center md:text-left">
         <div className="max-w-xl space-y-6">
           <h1
@@ -115,7 +110,6 @@ export default function RegisterForm() {
         </div>
       </div>
 
-      {/* RIGHT SIDE - REGISTER FORM */}
       <div className="relative z-10 w-full md:w-1/2 flex items-center justify-center px-6 py-12">
         <div
           className="w-full max-w-md p-8 rounded-3xl
@@ -133,7 +127,6 @@ export default function RegisterForm() {
           </h2>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            {/* First Name */}
             <div>
               <input
                 {...register("firstName")}
@@ -147,7 +140,6 @@ export default function RegisterForm() {
               </p>
             </div>
 
-            {/* Last Name */}
             <div>
               <input
                 {...register("lastName")}
@@ -159,7 +151,6 @@ export default function RegisterForm() {
               <p className="text-red-400 text-sm">{errors.lastName?.message}</p>
             </div>
 
-            {/* Email */}
             <div>
               <input
                 {...register("email")}
@@ -171,7 +162,6 @@ export default function RegisterForm() {
               <p className="text-red-400 text-sm">{errors.email?.message}</p>
             </div>
 
-            {/* Password */}
             <div className="relative">
               <input
                 {...register("password")}
@@ -196,7 +186,6 @@ export default function RegisterForm() {
               </p>
             </div>
 
-            {/* Confirm Password */}
             <div className="relative">
               <input
                 {...register("confirmPassword")}
@@ -221,7 +210,6 @@ export default function RegisterForm() {
               </p>
             </div>
 
-            {/* Address */}
             <div>
               <textarea
                 {...register("address")}
@@ -247,7 +235,6 @@ export default function RegisterForm() {
             >
               {isPending ? (
                 <>
-                  {/* এনিমেটেড স্পিনার */}
                   <svg
                     className="animate-spin h-5 w-5 text-white"
                     xmlns="http://www.w3.org/2000/svg"

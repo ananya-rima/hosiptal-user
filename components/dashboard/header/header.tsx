@@ -10,8 +10,6 @@ import { toast } from "sonner";
 export default function Header() {
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
-  
-  // ১. সেশন এবং প্রোফাইল ডাটা কল করা
 
   const { data: profileData } = useProfileQuery();
   const { mutate: logoutMutate, isPending: isLogoutPending } =
@@ -24,32 +22,32 @@ export default function Header() {
     setMounted(true);
   }, []);
 
-  // ২. শুধুমাত্র আপনার আগের ম্যানুয়াল লগআউট ফাংশন
   const handleLogout = () => {
     logoutMutate(undefined, {
       onSuccess: () => {
+        console.log("LOGOUT SUCCESS");
         toast.success("Logged out successfully");
         setIsLogoutModalOpen(false);
-        // লগআউট হলে একদম মেইন হোমপেজে পাঠিয়ে দেবে
-        window.location.href = "/";
+        setTimeout(() => {
+          router.push("/");
+        }, 1000);
       },
       onError: () => {
-        // ব্যাকএন্ডে এরর দিলেও ফ্রন্টএন্ড থেকে বের করে দেওয়া নিরাপদ
         setIsLogoutModalOpen(false);
         window.location.href = "/";
       },
     });
   };
 
-  // ৩. ডাটা ডিসপ্লে লজিক (গুগল বা ম্যানুয়াল যেটাই হোক)
   const user = profileData?.data;
+
   const displayName = user
     ? `${user.first_name} ${user.last_name || ""}`
     : "Guest";
 
   const displayEmail = user?.email || "No email provided";
-
   const displayRole = user?.role || "User";
+
   if (!mounted)
     return (
       <header className="h-20 w-full border-b border-white/5 bg-[#0f111a]" />
@@ -62,22 +60,22 @@ export default function Header() {
           <div className="flex items-center gap-2 px-3 py-1.5 bg-cyan-500/10 border border-cyan-500/20 rounded-xl">
             <Activity size={14} className="text-cyan-500 animate-pulse" />
             <span className="text-[10px] font-black text-cyan-500 uppercase tracking-widest">
-              {" "}
-              Live Terminal{" "}
+              Live Terminal
             </span>
           </div>
         </div>
 
-        {/* প্রোফাইল সেকশন */}
         <div className="relative">
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="flex items-center gap-3 p-1.5 pr-4 rounded-2xl border bg-white/5 border-white/10 hover:border-white/30 transition-all"
           >
-            <div className="w-9 h-9 rounded-xl overflow-hidden bg-cyan-500/20 flex items-center justify-center border border-white/10">
-              <span className="text-sm font-black text-cyan-400">
-                {displayName.charAt(0).toUpperCase()}
-              </span>
+            <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/10">
+              <img
+                src="/user.jpg"
+                alt="user"
+                className="w-10 h-10 rounded-full object-cover"
+              />
             </div>
 
             <div className="text-left hidden lg:block">
@@ -88,9 +86,12 @@ export default function Header() {
                 {displayName}
               </p>
             </div>
+
             <ChevronDown
               size={14}
-              className={`text-white/20 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+              className={`text-white/20 transition-transform duration-300 ${
+                isOpen ? "rotate-180" : ""
+              }`}
             />
           </button>
 
@@ -100,6 +101,7 @@ export default function Header() {
                 className="fixed inset-0 z-40"
                 onClick={() => setIsOpen(false)}
               ></div>
+
               <div className="absolute right-0 mt-4 w-64 bg-[#161922] border border-white/10 rounded-[1.5rem] shadow-2xl py-2 z-50 overflow-hidden">
                 <div className="px-5 py-4 border-b border-white/5 mb-2 bg-white/5">
                   <p className="text-sm text-white font-bold truncate">
@@ -137,11 +139,10 @@ export default function Header() {
         </div>
       </header>
 
-      {/* লগআউট মোডাল */}
       <LogoutModal
         isOpen={isLogoutModalOpen}
         onClose={() => setIsLogoutModalOpen(false)}
-        onConfirm={handleLogout} // আপনার আগের মিউটেশন কল করবে
+        onConfirm={handleLogout}
         isPending={isLogoutPending}
       />
     </>

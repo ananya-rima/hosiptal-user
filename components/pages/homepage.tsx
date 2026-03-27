@@ -6,7 +6,7 @@ import Stats from "../layout/stats";
 import Testimonials from "../layout/testimonial";
 import EmergencyCTA from "../layout/emergencyCTA";
 import Footer from "../layout/footer";
-import Gallery from "../layout/gallery";
+
 import Awards from "../layout/award";
 import AboutSection from "../layout/abouthospital";
 import Facilities from "../layout/facilities";
@@ -14,16 +14,14 @@ import Facilities from "../layout/facilities";
 export default function HomePage() {
   return (
     <div className="relative min-h-screen text-white overflow-x-hidden">
-      {/* Navbar */}
       <Navbar />
 
-      {/* Sections */}
       <Hero />
-       <AboutSection />
+      <AboutSection />
       <Services />
-       <Facilities />
+      <Facilities />
       <Doctors />
-        {/* <Gallery /> */}
+
       <Stats />
       <Awards />
       <Testimonials />

@@ -9,11 +9,9 @@ export const useProfileQuery = () => {
 
   return useQuery<ProfileResponse>({
     queryKey: ["USER_PROFILE"],
-    queryFn: ()=> profileApi(),
-    enabled: !!token, // Token thaklei shudhu query cholbe
-    // Fail korle bar bar try korbe na (Loop bondho korar mukhyo upay)
+    queryFn: () => profileApi(),
+    enabled: !!token,
     retry: false,
-    staleTime: 10 * 60 * 1000, // 10 mins cache
-    // retry: 1,
+    staleTime: 10 * 60 * 1000,
   });
 };

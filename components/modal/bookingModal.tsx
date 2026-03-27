@@ -32,17 +32,17 @@ export default function BookingModal({ doctor, onClose }: BookingModalProps) {
     selectedDate,
   );
 
-  // 🟢 স্লট ফিল্টারিং এবং সর্টিং লজিক
+  
   const processedSlots = useMemo(() => {
     if (!slotData?.data) return [];
 
     const now = new Date();
-    // Local date string comparison jonno (YYYY-MM-DD)
+    
     const todayStr = now.toLocaleDateString("en-CA");
 
     return [...slotData.data]
       .filter((slot: any) => {
-        // ১. যদি তারিখ আজকের হয়, তবে অতীত সময়গুলো বাদ দাও
+       
         if (selectedDate === todayStr) {
           const [time, modifier] = slot.time.split(" ");
           let [hours, minutes] = time.split(":");
@@ -53,12 +53,12 @@ export default function BookingModal({ doctor, onClose }: BookingModalProps) {
           const slotTime = new Date();
           slotTime.setHours(parseInt(hours, 10), parseInt(minutes, 10), 0, 0);
 
-          return slotTime > now; // শুধু ভবিষ্যতের সময়গুলো দেখাবে
+          return slotTime > now; 
         }
-        return true; // অন্য দিনের জন্য সব স্লট দেখাবে
+        return true; 
       })
       .sort((a: any, b: any) => {
-        // ২. সময়গুলোকে ক্রমানুসারে সাজানো (Sequential Sorting)
+       
         const timeA = new Date(`1970/01/01 ${a.time}`).getTime();
         const timeB = new Date(`1970/01/01 ${b.time}`).getTime();
         return timeA - timeB;
@@ -73,31 +73,31 @@ export default function BookingModal({ doctor, onClose }: BookingModalProps) {
   }, []);
 
   const handleConfirm = () => {
-    // ১. চেক করা হচ্ছে সব ডেটা আছে কি না
+   
     if (!selectedDate || !selectedSlot || !profileData?.data?._id) {
       console.error("Missing booking details or profile data");
       return;
     }
 
-    // ২. প্রোফাইল থেকে ইউজারের (পেশেন্টের) নাম ডাইনামিকভাবে নেওয়া হচ্ছে
+    
     const patientFirstName = profileData.data.first_name || "";
     const patientLastName = profileData.data.last_name || "";
     const fullPatientName = `${patientFirstName} ${patientLastName}`.trim();
 
-    // ৩. পেলোড তৈরি (এখানে 'name' এখন পেশেন্টের নাম)
+    
     const payload = {
       doctorId: doctor._id,
       userId: profileData.data._id,
 
-      name: fullPatientName || "Anonymous Patient", // পেশেন্টের নাম পাঠানো হচ্ছে
+      name: fullPatientName || "Anonymous Patient", 
       date: selectedDate,
       time: selectedSlot,
     };
 
-    // ৪. অ্যাপয়েন্টমেন্ট বুকিং কল
+   
     bookAppointment(payload as any, {
       onSuccess: () => {
-        onClose(); // সাকসেস হলে মোডাল বন্ধ হবে
+        onClose(); 
       },
       onError: (err: any) => {
         console.error("Booking failed:", err);
@@ -201,7 +201,7 @@ export default function BookingModal({ doctor, onClose }: BookingModalProps) {
           >
             {isBooking ? (
               <div className="flex items-center gap-3">
-                {/* Lucide React-এর স্ট্যান্ডার্ড লোডার */}
+                
                 <Loader2 size={18} className="animate-spin text-black" />
                 <span className="animate-pulse">Booking Now...</span>
               </div>

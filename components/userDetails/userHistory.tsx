@@ -1,5 +1,3 @@
-
-
 "use client";
 import React from "react";
 import { useUserHistory } from "@/customHooks/query/userDetails.query.hooks";
@@ -38,7 +36,6 @@ export default function UserHistory() {
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-      {/* Header Stat */}
       <div className="flex items-center justify-between px-6">
         <div>
           <h2 className="text-3xl font-black text-white tracking-tighter uppercase leading-none">
@@ -58,18 +55,15 @@ export default function UserHistory() {
         </div>
       </div>
 
-      {/* List Wrapper */}
       <div className="grid grid-cols-1 gap-4">
         {data.data.map((item: any) => (
           <div
             key={item._id}
             className="group relative bg-[#1a1f2e] border border-white/5 hover:border-cyan-500/30 rounded-[2.5rem] p-8 transition-all duration-500 shadow-xl overflow-hidden"
           >
-            {/* Subtle Gradient Glow */}
             <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
 
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-              {/* Doctor & Patient Info */}
               <div className="flex items-center gap-6 flex-1">
                 <div className="w-16 h-16 rounded-[1.5rem] bg-white/5 border border-white/10 flex items-center justify-center text-cyan-500 group-hover:bg-cyan-500 group-hover:text-[#0f111a] transition-all duration-500">
                   <UserCircle2 size={32} strokeWidth={1.5} />
@@ -80,7 +74,7 @@ export default function UserHistory() {
                       Practitioner
                     </span>
                     <p className="text-lg font-black text-white uppercase tracking-tight">
-                       {item.doctorId?.name || "Specialist"}
+                      {item.doctorId?.name || "Specialist"}
                     </p>
                   </div>
                   <p className="text-[11px] font-bold text-white/40 uppercase tracking-widest flex items-center gap-2">
@@ -90,7 +84,6 @@ export default function UserHistory() {
                 </div>
               </div>
 
-              {/* Schedule Details */}
               <div className="flex items-center gap-10 md:gap-16">
                 <div className="space-y-1 text-center md:text-left">
                   <p className="text-[9px] font-black text-white/20 uppercase tracking-[0.2em]">
@@ -117,7 +110,6 @@ export default function UserHistory() {
                 </div>
               </div>
 
-              {/* Status Badge */}
               <div className="w-full md:w-auto">
                 <div
                   className={`text-center px-8 py-3 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] border transition-all ${
@@ -136,6 +128,3 @@ export default function UserHistory() {
     </div>
   );
 }
-
-
-

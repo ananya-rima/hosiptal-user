@@ -10,7 +10,7 @@ export const useNearbyDiagnostics = (lat: number | null, lng: number | null) => 
         params: { 
           lat, 
           lng, 
-          distance: 500000 // 👈 Ekhane manually 500km pathalam jate Bankura cover hoy
+          distance: 500000 
         },
       });
       return data;

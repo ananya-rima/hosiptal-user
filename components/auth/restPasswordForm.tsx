@@ -20,7 +20,7 @@ const schema = yup.object().shape({
 });
 
 export default function ResetPasswordForm() {
-  const { id, token } = useParams(); // URL theke id ar token auto pick korbe
+  const { id, token } = useParams();
   const { mutate, isPending } = useResetPasswordMutation();
   const [showPass, setShowPass] = useState(false);
 
@@ -56,7 +56,6 @@ export default function ResetPasswordForm() {
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-        {/* New Password Field */}
         <div className="relative">
           <input
             {...register("password")}
@@ -82,7 +81,6 @@ export default function ResetPasswordForm() {
           )}
         </div>
 
-        {/* Confirm Password Field */}
         <div className="relative">
           <input
             {...register("confirm_password")}

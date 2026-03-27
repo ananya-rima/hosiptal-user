@@ -1,10 +1,12 @@
-
-
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
 import { Box, Typography, Button } from "@mui/material";
-import { Star, KeyboardArrowLeft, KeyboardArrowRight } from "@mui/icons-material";
+import {
+  Star,
+  KeyboardArrowLeft,
+  KeyboardArrowRight,
+} from "@mui/icons-material";
 
 const reviews = [
   {
@@ -34,7 +36,6 @@ export default function Testimonials() {
   const maxSteps = reviews.length;
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Auto-slide every 4 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % maxSteps);
@@ -43,7 +44,8 @@ export default function Testimonials() {
   }, []);
 
   const handleNext = () => setActiveStep((prev) => (prev + 1) % maxSteps);
-  const handleBack = () => setActiveStep((prev) => (prev - 1 + maxSteps) % maxSteps);
+  const handleBack = () =>
+    setActiveStep((prev) => (prev - 1 + maxSteps) % maxSteps);
 
   return (
     <section className="py-32 relative">
@@ -65,7 +67,6 @@ export default function Testimonials() {
         position="relative"
         sx={{ borderRadius: "2rem" }}
       >
-        {/* Slides Container */}
         <Box
           ref={containerRef}
           display="flex"
@@ -108,7 +109,6 @@ export default function Testimonials() {
           ))}
         </Box>
 
-        {/* Navigation Arrows */}
         <Button
           onClick={handleBack}
           sx={{

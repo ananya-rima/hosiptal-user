@@ -20,7 +20,10 @@ const Awards = () => {
       </div>
       <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8">
         {awardsData.map((item, i) => (
-          <div key={i} className="p-10 rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 hover:border-cyan-400 transition-all">
+          <div
+            key={i}
+            className="p-10 rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 hover:border-cyan-400 transition-all"
+          >
             <div className="text-cyan-400 mb-6">{item.icon}</div>
             <h3 className="text-xl font-bold text-white">{item.title}</h3>
           </div>

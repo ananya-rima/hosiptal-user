@@ -29,18 +29,18 @@ export default function LogoutModal({ isOpen, onClose, onConfirm, isPending }: L
     <div className="fixed inset-0 w-full h-full flex items-center justify-center p-4" 
          style={{ zIndex: 9999999, position: 'fixed', top: 0, left: 0 }}>
       
-      {/* ১. পাওয়ারফুল ব্যাকড্রপ: এটি হেডার, হিরো সেকশন সব ঢেকে দেবে */}
+      
       <div 
         className="fixed inset-0 bg-[#000000] backdrop-blur-[50px] animate-in fade-in duration-500" 
-        style={{ backgroundColor: 'rgba(0, 0, 0, 0.98)' }} // একদম সলিড কালো
+        style={{ backgroundColor: 'rgba(0, 0, 0, 0.98)' }} 
         onClick={onClose} 
       />
       
-      {/* ২. মোডাল কার্ড: সাইজ ছোট (max-w-sm) */}
+      
       <div className="relative w-full max-w-sm bg-[#0f111a] border border-white/10 rounded-[2.5rem] p-8 shadow-[0_50px_100px_rgba(0,0,0,1)] animate-in zoom-in-95 duration-300"
            style={{ zIndex: 10000000 }}>
         
-        {/* Glow Effect */}
+       
         <div className="absolute -top-10 -left-10 w-32 h-32 bg-red-600/10 blur-[60px] rounded-full"></div>
 
         <div className="relative z-10">

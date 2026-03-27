@@ -1,4 +1,3 @@
-
 "use client";
 import Link from "next/link";
 import { Stethoscope, MapPin, Phone, Mail } from "lucide-react";
@@ -7,7 +6,6 @@ export default function Footer() {
   return (
     <footer className="relative z-10 pt-24 pb-12 border-t border-white/10 bg-black/60 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-14">
-        {/* Logo */}
         <div>
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-xl flex items-center justify-center">
@@ -18,39 +16,65 @@ export default function Footer() {
             </span>
           </div>
           <p className="text-white/40 text-sm leading-relaxed max-w-xs">
-            Providing high-quality medical services with modern technology and patient-first care. Secure, fast & reliable healthcare solutions.
+            Providing high-quality medical services with modern technology and
+            patient-first care. Secure, fast & reliable healthcare solutions.
           </p>
         </div>
 
-        {/* Quick Links */}
         <div>
-          <h4 className="font-black uppercase tracking-widest text-xs mb-6 text-white">Quick Links</h4>
+          <h4 className="font-black uppercase tracking-widest text-xs mb-6 text-white">
+            Quick Links
+          </h4>
           <div className="flex flex-col gap-4 text-white/50 text-sm font-semibold">
-            <Link href="#" className="hover:text-cyan-400 transition">About Us</Link>
-            <Link href="#" className="hover:text-cyan-400 transition">Services</Link>
-            <Link href="#" className="hover:text-cyan-400 transition">Doctors</Link>
-            <Link href="#" className="hover:text-cyan-400 transition">Contact</Link>
+            <Link href="#" className="hover:text-cyan-400 transition">
+              About Us
+            </Link>
+            <Link href="#" className="hover:text-cyan-400 transition">
+              Services
+            </Link>
+            <Link href="#" className="hover:text-cyan-400 transition">
+              Doctors
+            </Link>
+            <Link href="#" className="hover:text-cyan-400 transition">
+              Contact
+            </Link>
           </div>
         </div>
 
-        {/* Popular Services */}
         <div>
-          <h4 className="font-black uppercase tracking-widest text-xs mb-6 text-white">Popular Services</h4>
+          <h4 className="font-black uppercase tracking-widest text-xs mb-6 text-white">
+            Popular Services
+          </h4>
           <div className="flex flex-col gap-4 text-white/50 text-sm font-semibold">
-            <Link href="#" className="hover:text-cyan-400 transition">Cardiology</Link>
-            <Link href="#" className="hover:text-cyan-400 transition">Neurology</Link>
-            <Link href="#" className="hover:text-cyan-400 transition">Pediatrics</Link>
-            <Link href="#" className="hover:text-cyan-400 transition">Emergency Care</Link>
+            <Link href="#" className="hover:text-cyan-400 transition">
+              Cardiology
+            </Link>
+            <Link href="#" className="hover:text-cyan-400 transition">
+              Neurology
+            </Link>
+            <Link href="#" className="hover:text-cyan-400 transition">
+              Pediatrics
+            </Link>
+            <Link href="#" className="hover:text-cyan-400 transition">
+              Emergency Care
+            </Link>
           </div>
         </div>
 
-        {/* Contact */}
         <div>
-          <h4 className="font-black uppercase tracking-widest text-xs mb-6 text-white">Contact Us</h4>
+          <h4 className="font-black uppercase tracking-widest text-xs mb-6 text-white">
+            Contact Us
+          </h4>
           <div className="flex flex-col gap-4 text-white/50 text-sm font-semibold">
-            <p className="flex items-center gap-3 hover:text-cyan-400 transition"><MapPin size={14} /> Kolkata, India</p>
-            <p className="flex items-center gap-3 hover:text-cyan-400 transition"><Phone size={14} /> 9234572848</p>
-            <p className="flex items-center gap-3 hover:text-cyan-400 transition"><Mail size={14} /> medpro@yopmail.com</p>
+            <p className="flex items-center gap-3 hover:text-cyan-400 transition">
+              <MapPin size={14} /> Kolkata, India
+            </p>
+            <p className="flex items-center gap-3 hover:text-cyan-400 transition">
+              <Phone size={14} /> 9234572848
+            </p>
+            <p className="flex items-center gap-3 hover:text-cyan-400 transition">
+              <Mail size={14} /> medpro@yopmail.com
+            </p>
           </div>
         </div>
       </div>

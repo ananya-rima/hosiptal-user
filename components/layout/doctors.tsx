@@ -1,5 +1,3 @@
-
-// /components/Doctors.tsx
 "use client";
 
 const specialists = [
@@ -11,8 +9,7 @@ const specialists = [
   {
     name: "Dr. Samapti Mandal",
     role: "Neurology Expert",
-    img:"/samapti.jpeg"
-    
+    img: "/samapti.jpeg",
   },
   {
     name: "Dr. Suchismita Sen",

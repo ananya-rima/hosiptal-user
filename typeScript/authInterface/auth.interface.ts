@@ -7,7 +7,6 @@ export interface registerPayload {
   confirm_password: string;
 }
 
-// 2. Registration Response (Backend theke ja asbe)
 export interface registerResponse {
   status: boolean;
   message: string;
@@ -48,12 +47,12 @@ export interface LoginPayload {
 }
 
 export interface LoginResponse {
- status: boolean; // any
+  status: boolean; // any
   message: string;
   data: {
     id: string;
     email: string;
     role: string;
   };
-  token: string; 
+  token: string;
 }

@@ -1,4 +1,3 @@
-// Profile Data Interface
 export interface UserProfileData {
   _id: string;
   first_name: string;
@@ -12,14 +11,12 @@ export interface UserProfileData {
   updatedAt?: string;
 }
 
-// Profile API Response Interface
 export interface ProfileResponse {
   status: boolean;
   message: string;
   data: UserProfileData;
 }
 
-// History / Appointments (এটি ড্যাশবোর্ডেও ব্যবহার হবে)
 export interface UserHistoryItem {
   _id: string;
   name: string;

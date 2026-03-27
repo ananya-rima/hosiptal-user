@@ -31,7 +31,7 @@ export default function ForgotPasswordForm() {
 
   return (
     <div className="w-full max-w-md p-8 rounded-3xl bg-white/20 backdrop-blur-xl border border-white/30 shadow-2xl transition duration-500 hover:shadow-cyan-400/30">
-      {/* Back Button */}
+      
       <Link
         href="/auth/signin"
         className="inline-flex items-center text-cyan-300 text-sm mb-6 hover:text-cyan-100 transition-colors"

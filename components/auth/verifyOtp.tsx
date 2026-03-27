@@ -17,12 +17,10 @@ export default function VerifyOtp() {
 
   const inputsRef = useRef<HTMLInputElement[]>([]);
 
-  // Auto focus first box
   useEffect(() => {
     inputsRef.current[0]?.focus();
   }, []);
 
-  // Handle input change
   const handleChange = (e: any, index: number) => {
     const value = e.target.value.replace(/\D/g, "").slice(-1);
     e.target.value = value;
@@ -32,7 +30,6 @@ export default function VerifyOtp() {
     }
   };
 
-  // Handle backspace
   const handleKeyDown = (e: any, index: number) => {
     if (e.key === "Backspace" && !e.target.value && index > 0) {
       inputsRef.current[index - 1]?.focus();
@@ -62,7 +59,6 @@ export default function VerifyOtp() {
   useEffect(() => {
     if (isSuccess) {
       if (data?.status === true) {
-        // toast.success(data?.message || "OTP Verified Successfully!");
         router.push("/auth/signin");
       } else {
         toast.error(data?.message || "OTP Verification Failed.");
@@ -72,7 +68,6 @@ export default function VerifyOtp() {
 
   return (
     <div className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden">
-      {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
@@ -82,7 +77,6 @@ export default function VerifyOtp() {
       />
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
 
-      {/* Glass Card Center */}
       <div
         className="relative z-10 w-full max-w-md 
                    p-8 rounded-3xl
@@ -91,7 +85,6 @@ export default function VerifyOtp() {
                    shadow-2xl
                    transition duration-500 hover:scale-[1.02] hover:shadow-cyan-400/40"
       >
-        {/* Heading */}
         <div className="text-center mb-8">
           <h2
             className="text-3xl font-bold bg-gradient-to-r 
@@ -105,9 +98,7 @@ export default function VerifyOtp() {
           </p>
         </div>
 
-        {/* OTP Form */}
         <form onSubmit={handleSubmit} className="space-y-8">
-          {/* OTP Inputs */}
           <div className="grid grid-cols-6 gap-2 sm:gap-4">
             {[0, 1, 2, 3, 4, 5].map((index) => (
               <input
@@ -129,7 +120,7 @@ export default function VerifyOtp() {
               />
             ))}
           </div>
-          {/* Submit Button */}
+
           <button
             type="submit"
             disabled={isPending}

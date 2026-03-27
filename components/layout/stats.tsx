@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -18,8 +17,8 @@ export default function Stats() {
   useEffect(() => {
     if (!inView) return;
 
-    const duration = 2000; // animation duration in ms
-    const stepTime = 30; // ms per increment
+    const duration = 2000;
+    const stepTime = 30;
     const intervals = stats.map((stat, i) => {
       let start = 0;
       const increment = stat.number / (duration / stepTime);

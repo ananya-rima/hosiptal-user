@@ -3,12 +3,13 @@
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useSignInMutation } from "@/customHooks/mutation/auth.mutation.hooks";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import { Cookies } from "react-cookie";
+import { toast } from "sonner";
 const schema = yup.object().shape({
   email: yup.string().email("Invalid format").required("Required"),
   password: yup.string().min(6, "Min 6 characters").required("Required"),
@@ -17,7 +18,24 @@ const schema = yup.object().shape({
 export default function LoginForm() {
   const { mutate, isPending, isSuccess, data } = useSignInMutation();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [showPassword, setShowPassword] = useState(false);
+
+  useEffect(() => {
+    const reason = searchParams.get("reason");
+
+    if (reason === "auth-required") {
+      const timer = setTimeout(() => {
+        toast.error("Please login first to access this page 🔒", {
+          id: "auth-denied",
+        });
+
+        router.replace("/auth/signin");
+      }, 100);
+
+      return () => clearTimeout(timer);
+    }
+  }, [searchParams, router]);
 
   const {
     register,
@@ -54,7 +72,6 @@ export default function LoginForm() {
 
   return (
     <div className="relative min-h-screen flex flex-col md:flex-row overflow-hidden">
-      {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-left bg-no-repeat"
         style={{
@@ -64,7 +81,6 @@ export default function LoginForm() {
       />
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
 
-      {/* LEFT SIDE - Premium Floating Text */}
       <div className="relative z-10 w-full md:w-1/2 flex items-center justify-center px-8 py-16 text-center md:text-left">
         <div className="max-w-xl space-y-6">
           <h1
@@ -87,7 +103,6 @@ export default function LoginForm() {
         </div>
       </div>
 
-      {/* RIGHT SIDE - LOGIN FORM */}
       <div className="relative z-10 w-full md:w-1/2 flex items-center justify-center px-6 py-12">
         <div
           className="w-full max-w-md p-8 rounded-3xl
@@ -105,7 +120,6 @@ export default function LoginForm() {
           </h2>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            {/* Email */}
             <div>
               <input
                 {...register("email")}
@@ -116,7 +130,7 @@ export default function LoginForm() {
               />
               <p className="text-red-400 text-sm">{errors.email?.message}</p>
             </div>
-            {/* Password */}
+
             <div className="space-y-1">
               <div className="relative flex items-center">
                 <input
@@ -129,7 +143,6 @@ export default function LoginForm() {
       transition-all duration-300"
                 />
 
-              
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
@@ -152,7 +165,6 @@ export default function LoginForm() {
               </div>
             </div>
 
-            {/* Button */}
             <button
               type="submit"
               disabled={isPending}

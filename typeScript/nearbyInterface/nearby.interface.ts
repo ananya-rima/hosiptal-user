@@ -1,4 +1,3 @@
-
 export interface DiagnosticCenter {
   _id: string;
   name: string;
@@ -6,12 +5,11 @@ export interface DiagnosticCenter {
   contact_number: string;
   location: {
     type: string;
-    coordinates: [number, number]; // [lng, lat]
+    coordinates: [number, number];
   };
-  distance?: number; // এপিআই থেকে যদি দূরত্ব আসে
+  distance?: number;
 }
 
-// ২. এপিআই রেসপন্স
 export interface DiagnosticResponse {
   status: boolean;
   message: string;

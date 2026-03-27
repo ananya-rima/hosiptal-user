@@ -12,21 +12,18 @@ import { useRouter } from "next/navigation";
 import AxiosInstance from "@/api/axios/axios";
 import { endpoints } from "@/api/endpoints/endpoints";
 
-// --- ইন্টারফেস ইমপোর্ট ---
-import { 
-  registerResponse, 
-  registerPayload, 
-  otpResponse, 
-  otpPayload, 
-  ForgotResponse, 
-  ForgotPayload, 
+import {
+  registerResponse,
+  registerPayload,
+  otpResponse,
+  otpPayload,
+  ForgotResponse,
+  ForgotPayload,
   ResetPayload,
   LoginPayload,
-  LoginResponse
-
+  LoginResponse,
 } from "@/typeScript/authInterface/auth.interface";
 
-// register
 export const useSignUpMutation = () => {
   const [cookies, setCookie] = useCookies(["userId", "email"]);
   const { queryClient } = useGlobalHooks();
@@ -36,7 +33,6 @@ export const useSignUpMutation = () => {
     onSuccess: (response) => {
       const { status, message, data } = response || {};
 
-      // if (status === true || status === "true") {
       if (String(status) === "true") {
         toast.success(message || "Registration successful!");
         setCookie("userId", data?.id || "", { path: "/" });
@@ -58,7 +54,6 @@ export const useSignUpMutation = () => {
   });
 };
 
-// otp
 export const useOtpMutation = () => {
   const { queryClient } = useGlobalHooks();
 
@@ -67,7 +62,6 @@ export const useOtpMutation = () => {
     onSuccess: (response) => {
       const { status, message } = response || {};
 
-      // if (status === true || status === "true") {
       if (String(status) === "true") {
         toast.success(message || "Otp Verified Successfully!");
         queryClient.invalidateQueries({ queryKey: ["USER_DATA"] });
@@ -83,14 +77,12 @@ export const useOtpMutation = () => {
   });
 };
 
-// resend otp
 export const useResendOtpMutation = () => {
   return useMutation<otpResponse, Error, any>({
     mutationFn: resendOtpApi,
     onSuccess: (response) => {
       const { status, message } = response || {};
 
-      // if (status === true || status === "true") {
       if (String(status) === "true") {
         toast.success(message || "OTP resent successfully!");
       } else {
@@ -105,20 +97,18 @@ export const useResendOtpMutation = () => {
   });
 };
 
-// signIn
 export const useSignInMutation = () => {
   const [cookies, setCookie] = useCookies(["token"]);
   const { queryClient } = useGlobalHooks();
 
-  return useMutation<LoginResponse, Error,LoginPayload >({
+  return useMutation<LoginResponse, Error, LoginPayload>({
     mutationFn: LoginFunction,
     onSuccess: (response) => {
       const { status, message, data } = response || {};
 
-      // if (status === true || status === "true") {
-      if (String(status) === "true"){
+      if (String(status) === "true") {
         toast.success(message || "Login successful!");
-        // setCookie("token", data?.token || "", { path: "/" });
+
         setCookie("token", response.token || "", { path: "/" });
         queryClient.invalidateQueries({ queryKey: ["USER_DATA"] });
       } else {
@@ -133,7 +123,6 @@ export const useSignInMutation = () => {
   });
 };
 
-// Forgot Password
 export const useForgotMutation = () => {
   return useMutation<ForgotResponse, Error, ForgotPayload>({
     mutationFn: forgotPasswordApi,
@@ -150,16 +139,13 @@ export const useForgotMutation = () => {
   });
 };
 
-// RESET PASSWORD
 export const useResetPasswordMutation = () => {
   const router = useRouter();
 
   return useMutation<ForgotResponse, Error, ResetPayload>({
     mutationFn: resetPasswordApi,
     onSuccess: (res) => {
-      
       if (String(status) === "true") {
-      
         toast.success(res.message || "Password updated successfully!");
         setTimeout(() => {
           router.push("/auth/signin");
@@ -176,10 +162,9 @@ export const useResetPasswordMutation = () => {
   });
 };
 
-// Logout
 export const useLogoutMutation = () => {
   const { queryClient } = useGlobalHooks();
-  const [,, removeCookie] = useCookies(["token", "refreshToken", "userId"]);
+  const [, , removeCookie] = useCookies(["token", "refreshToken", "userId"]);
 
   return useMutation({
     mutationFn: async () => {
